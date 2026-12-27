@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | SigBrief</title>
+  <meta name="description" content="SigBrief Privacy Policy: browser-local CSV questionnaire matching, zero customer file uploads, and stateless domain security checks.">
+  <link rel="canonical" href="https://sigbrief.louis-gilson.workers.dev/privacy">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">SB</span><span>SigBrief</span></a>
+      <nav aria-label="Primary"><ul class="nav-list"><li><a href="/">Home</a></li><li><a href="/security">Security</a></li><li><a href="/terms">Terms</a></li></ul></nav>
+    </div>
+  </header>
+  <main class="container" style="max-width:780px;padding:44px 20px 64px;">
+    <p class="eyebrow">PRIVACY POLICY</p>
+    <h1>SigBrief Privacy Policy</h1>
+    <p class="mono-muted" style="margin-bottom:20px;">Last updated: December 27, 2026</p>
+    <h2>1. Local-First Questionnaire Processing</h2>
+    <p>All stack configurations, custom edits to the 60-question library, and uploaded buyer CSV spreadsheets are processed exclusively inside your local browser tab (`localStorage` and memory). SigBrief never uploads or stores customer RFPs or security spreadsheets on our servers.</p>
+    <h2>2. Live Domain Security Scanner</h2>
+    <p>When you submit a public domain to `/api/trust-scan`, our Cloudflare Worker fetches public HTTP response headers, `/.well-known/security.txt`, and public DNS records (SPF, DMARC, CAA) via Cloudflare DNS-over-HTTPS and returns the report directly. Results are not stored in a database.</p>
+    <h2>3. Payments &amp; Pro Licensing</h2>
+    <p>Pro Founder Pass payments are handled by Stripe. License activation sends only your `SBPRO-...` license string to `/api/verify-license` for cryptographic validation.</p>
+    <h2>4. Contact</h2>
+    <p>Privacy questions: <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a>.</p>
+  </main>
+</body>
+</html>

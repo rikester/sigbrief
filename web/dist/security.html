@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security &amp; Trust Center | SigBrief</title>
+  <meta name="description" content="SigBrief self-hosted Trust Center example detailing local-first browser processing, Cloudflare edge security headers, subprocessors, and vulnerability disclosure.">
+  <link rel="canonical" href="https://sigbrief.louis-gilson.workers.dev/security">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span>SigBrief Trust Center</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Scanner</a></li>
+          <li><a href="/questionnaire">60-Q Studio</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:920px;padding:44px 20px 64px;">
+    <p class="eyebrow">LIVE SELF-HOSTED TRUST CENTER DEMO · SIGBRIEF</p>
+    <h1 style="margin:0 0 10px;">SigBrief Security &amp; Trust Overview</h1>
+    <p class="lead">This page is an example of the zero-dependency standalone Trust Center you can export for your own domain in one click with SigBrief Pro.</p>
+
+    <section class="grid-2" style="margin:24px 0;">
+      <div class="card"><h3>100% Client-Side CSV Matching</h3><p>Customer security questionnaires uploaded into the 60-Q Studio are parsed and matched strictly inside your local browser memory. Zero RFP files are uploaded to our servers.</p></div>
+      <div class="card"><h3>Edge Security Headers</h3><p>Enforces HTTPS/HSTS (preload), strict Content-Security-Policy (no inline scripts), X-Content-Type-Options: nosniff, X-Frame-Options: SAMEORIGIN, and Permissions-Policy.</p></div>
+      <div class="card"><h3>Stateless Architecture</h3><p>Hosted on Cloudflare Workers with zero customer databases. License validation uses stateless HMAC-SHA256 verification with signing keys stored in Cloudflare Secrets.</p></div>
+      <div class="card"><h3>Vulnerability Disclosure</h3><p>Published via RFC 9116 at <code>/.well-known/security.txt</code>. Report findings directly to <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a> for acknowledgment within 48 hours.</p></div>
+    </section>
+
+    <h2>Authorized Subprocessors</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th scope="col">Subprocessor</th><th scope="col">Purpose</th><th scope="col">Location</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Cloudflare, Inc.</strong></td><td>Edge Workers, DNS, TLS termination &amp; static asset delivery</td><td>Global Edge / United States</td></tr>
+          <tr><td><strong>Stripe, Inc.</strong></td><td>PCI-DSS Level 1 checkout processing for Pro Founder Pass</td><td>United States / Ireland</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 SigBrief · <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a></span>
+      <a href="/questionnaire">Build Your Own Trust Center →</a>
+    </div>
+  </footer>
+</body>
+</html>

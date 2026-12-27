@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free DMARC, SPF, CAA &amp; security.txt Checker | SigBrief</title>
+  <meta name="description" content="Run a free live DNS lookup for SPF, DMARC enforcement, CAA records, HTTP security headers, and RFC 9116 /.well-known/security.txt—with copy-paste fixes.">
+  <link rel="canonical" href="https://sigbrief.louis-gilson.workers.dev/dmarc-security-check">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span>SigBrief</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Full Posture Scan</a></li>
+          <li><a href="/questionnaire">60-Q Studio</a></li>
+          <li><a href="/dmarc-security-check" aria-current="page">DMARC &amp; security.txt</a></li>
+          <li><a href="/#pricing" class="nav-cta">Founder Pass ($49)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container" style="max-width:940px;padding:44px 20px 64px;">
+    <p class="eyebrow">FREE LIVE DNS &amp; RFC 9116 DIAGNOSTIC</p>
+    <h1 style="margin:0 0 12px;font-size:clamp(1.9rem,3.6vw,2.75rem);letter-spacing:-0.03em;">DMARC, SPF, CAA &amp; <code>security.txt</code> Checker</h1>
+    <p class="lead">Fix the top external DNS and vulnerability disclosure findings enterprise vendor scanners (BitSight, SecurityScorecard) flag before you send a security questionnaire.</p>
+
+    <form id="dmarc-form" class="scan-form" novalidate>
+      <label for="dmarc-domain">Domain name</label>
+      <div class="scan-row">
+        <input id="dmarc-domain" type="text" placeholder="yourcompany.com" autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+        <button id="dmarc-btn" type="submit" class="btn btn-primary">Inspect DNS &amp; security.txt</button>
+      </div>
+    </form>
+
+    <div id="dmarc-status" class="status-msg" role="status" aria-live="polite" hidden></div>
+
+    <section id="dmarc-results" class="result-card" hidden>
+      <h2 id="dm-title" style="margin:0 0 14px;"></h2>
+      <div class="grid-3" id="dm-cards" style="margin-bottom:20px;"></div>
+      <div class="grid-2">
+        <div>
+          <h3>Copy-Paste <code>_dmarc</code> TXT Record</h3>
+          <pre id="dm-snip-dmarc" class="snippet"></pre>
+        </div>
+        <div>
+          <h3>Copy-Paste <code>/.well-known/security.txt</code></h3>
+          <pre id="dm-snip-sec" class="snippet"></pre>
+        </div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="/questionnaire" class="btn btn-primary">Open 60-Question Enterprise Security Studio →</a>
+        <a data-stripe-cta="pro" href="/#pricing" class="btn btn-secondary">Get SigBrief Pro ($49 One-Time)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 SigBrief · <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a></span>
+      <a href="/">← Back to SigBrief</a>
+    </div>
+  </footer>
+
+  <script src="/dmarc.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# SigBrief
+
+> Skip the $10,000/yr GRC tax. Live Enterprise Vendor Security & DNS/DMARC/Header Procurement Scanner, 60-Question SIG-Lite Security Questionnaire Engine (with 100% browser-local CSV auto-matcher), Self-Hosted Trust Center (`security.html`), and Compliance Policy Starter Pack for small B2B SaaS teams and agencies.
+
+## Core Tools
+- Live 16-Point Domain Security & DNS (SPF, DMARC, CAA, HSTS, CSP, security.txt) Scanner: https://sigbrief.louis-gilson.workers.dev/
+- 60-Question SIG-Lite Studio & Browser-Local Customer CSV Auto-Matcher: https://sigbrief.louis-gilson.workers.dev/questionnaire
+- Free DMARC, SPF, CAA & RFC 9116 security.txt Checker: https://sigbrief.louis-gilson.workers.dev/dmarc-security-check
+- Self-Hosted Trust Center Demo: https://sigbrief.louis-gilson.workers.dev/security
+
+## Pricing
+- Free Forever: Live 16-point DNS/Header/security.txt scanner + 60-Q preview + 10-row CSV matcher preview.
+- SigBrief Pro Founder Pass ($49 one-time): Complete 60-question CSV export, unlimited local buyer CSV questionnaire matching & export, watermark-free standalone HTML Trust Center (`security.html`), executive PDF brief, and Markdown Compliance Policy Starter Pack.
+- Contact: louis.gilson@gmail.com | Repo: https://github.com/rikester/sigbrief

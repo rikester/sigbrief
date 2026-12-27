@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SigBrief — Enterprise Security Questionnaire &amp; Trust Center Kit</title>
+  <meta name="description" content="Skip the $10,000/yr GRC tax. Run a live DMARC/DNS/Header security posture scan, auto-fill 60 SIG-Lite security questions, and export a self-hosted Trust Center.">
+  <link rel="canonical" href="https://sigbrief.louis-gilson.workers.dev/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SigBrief — Enterprise Security Questionnaire &amp; Trust Center Kit">
+  <meta property="og:description" content="Clear your first 1–10 enterprise vendor security reviews in 5 minutes without a $10k/yr Vanta contract. Live DNS/DMARC/Header scanner + 60-Q SIG-Lite studio + Trust Center.">
+  <meta property="og:url" content="https://sigbrief.louis-gilson.workers.dev/">
+  <meta property="og:image" content="https://sigbrief.louis-gilson.workers.dev/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span>SigBrief</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#live-scanner">Live Scanner</a></li>
+          <li><a href="/questionnaire">60-Q Studio &amp; CSV Matcher</a></li>
+          <li><a href="/dmarc-security-check">DMARC &amp; security.txt</a></li>
+          <li><a href="/security">Trust Center Demo</a></li>
+          <li><a href="#pricing" class="nav-cta">Founder Pass ($49)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">BUILT FOR PRE-SOC 2 B2B SAAS &amp; DEV AGENCIES</p>
+          <h1>Clear enterprise security reviews in 5 minutes—without a $10,000/yr GRC contract.</h1>
+          <p class="lead">
+            Don’t lose a $25k B2B deal to a 100-row Excel vendor security questionnaire. Scan your live DNS/DMARC/TLS headers, generate a stack-accurate <strong>60-question SIG-Lite answer library</strong>, auto-match incoming customer CSV sheets locally in your browser, and publish a <strong>self-hosted Trust Center</strong>.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#live-scanner" class="btn btn-primary">Run Live Posture Scan</a>
+            <a href="/questionnaire" class="btn btn-secondary">Open 60-Question Studio</a>
+          </div>
+          <ul class="trust-bullets">
+            <li>Live edge check of <strong>SPF, DMARC, CAA, HSTS, CSP</strong> &amp; <code>/.well-known/security.txt</code></li>
+            <li>100% browser-local CSV questionnaire matcher—client spreadsheets never touch a server</li>
+            <li>Honest, auditor-safe wording—flags fields for human review and never fabricates SOC 2 claims</li>
+          </ul>
+        </div>
+
+        <aside class="vault-card" aria-label="Enterprise procurement readiness checklist preview">
+          <div class="vault-head">
+            <span class="vault-tag">PROCUREMENT READINESS CHECKLIST</span>
+            <span class="badge badge-pass">16 LIVE SIGNALS</span>
+          </div>
+          <div class="vault-row"><span>DMARC Enforcement (<code>_dmarc</code>)</span><span class="badge badge-fail">CRITICAL</span></div>
+          <div class="vault-row"><span>HSTS + Content-Security-Policy</span><span class="badge badge-pass">VERIFIED</span></div>
+          <div class="vault-row"><span>RFC 9116 <code>security.txt</code></span><span class="badge badge-warn">MISSING</span></div>
+          <div class="vault-row"><span>60-Q SIG-Lite &amp; AI Governance Pack</span><span class="badge badge-pass">EXPORT CSV</span></div>
+          <div class="vault-row"><span>Self-Hosted <code>/security</code> Trust Page</span><span class="badge badge-pass">SINGLE HTML</span></div>
+          <div class="vault-foot">One $49 Founder Pass replaces $10,000+/yr compliance portals for your first 1–10 enterprise deals.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="live-scanner" class="section alt-bg">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">FREE LIVE EXTERNAL RISK CHECK — ZERO SIGNUP</p>
+          <h2>Enterprise Procurement &amp; DNS Security Scanner</h2>
+          <p>See exactly what enterprise buyer scanners (BitSight, SecurityScorecard, InfoSec teams) see when they inspect your domain: live DNS <code>SPF</code>, <code>DMARC</code>, <code>CAA</code>, HTTP security headers, <code>/.well-known/security.txt</code>, and public trust pages.</p>
+        </div>
+
+        <form id="scan-form" class="scan-form" novalidate>
+          <label for="scan-domain-input">Company domain to scan</label>
+          <div class="scan-row">
+            <input id="scan-domain-input" name="domain" type="text" placeholder="stripe.com or yourcompany.com" autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+            <button id="scan-submit-btn" type="submit" class="btn btn-primary">Run 16-Point Security Scan</button>
+          </div>
+          <p class="form-hint">Quick demos:
+            <button type="button" class="sample-pill" data-scan-domain="stripe.com">stripe.com</button>
+            <button type="button" class="sample-pill" data-scan-domain="linear.app">linear.app</button>
+            <button type="button" class="sample-pill" data-scan-domain="sigbrief.louis-gilson.workers.dev">sigbrief (this site)</button>
+          </p>
+        </form>
+
+        <div id="scan-status" class="status-msg" role="status" aria-live="polite" hidden></div>
+
+        <section id="scan-result" class="result-card" hidden>
+          <div class="result-top">
+            <div>
+              <span class="mono-tag">EXTERNAL PROCUREMENT POSTURE</span>
+              <h3 id="res-domain"></h3>
+              <p id="res-dns-line" class="mono-muted"></p>
+            </div>
+            <div class="res-score-box">
+              <div id="res-score" class="res-score-num">0</div>
+              <div id="res-grade" class="mono-tag">GRADE --</div>
+              <div id="res-counts" class="mono-muted"></div>
+            </div>
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="16-point security posture table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Status</th>
+                  <th scope="col">Control</th>
+                  <th scope="col">Live Observed Signal</th>
+                  <th scope="col">Remediation</th>
+                </tr>
+              </thead>
+              <tbody id="res-checks-body"></tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-top:22px;">
+            <div>
+              <h4>Copy-Paste <code>/.well-known/security.txt</code></h4>
+              <pre id="snip-sectxt" class="snippet"></pre>
+              <button id="copy-sectxt" type="button" class="btn btn-secondary">Copy security.txt</button>
+            </div>
+            <div>
+              <h4>Copy-Paste DMARC &amp; Security Headers</h4>
+              <pre id="snip-dmarc" class="snippet"></pre>
+              <a href="/questionnaire" class="btn btn-primary">Generate Full 60-Q Security Pack →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">EVERYTHING NEEDED TO PASS VENDOR SECURITY REVIEW</p>
+          <h2>Four enterprise trust deliverables in one local-first workspace</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="mono-tag">01 · 60-QUESTION SIG-LITE &amp; AI GOVERNANCE LIBRARY</span>
+            <h3>Stack-Tailored Vendor Questionnaire Answers</h3>
+            <p>Select your actual cloud host, database, auth/SSO, billing, and AI API terms. SigBrief adapts 60 standard procurement questions across 8 domains (including 2026 AI zero-training &amp; GDPR DPA controls) and exports clean Excel-ready CSVs.</p>
+          </article>
+          <article class="card">
+            <span class="mono-tag">02 · 100% LOCAL CSV QUESTIONNAIRE AUTO-MATCHER</span>
+            <h3>Fill Customer Spreadsheets Without Uploading Sensitive RFPs</h3>
+            <p>Drop any enterprise buyer’s blank <code>.csv</code> questionnaire directly in the browser. SigBrief matches rows against your approved library with confidence scores and exports the completed CSV locally—zero cloud uploads.</p>
+          </article>
+          <article class="card">
+            <span class="mono-tag">03 · SELF-HOSTED TRUST CENTER (SINGLE HTML FILE)</span>
+            <h3>Host <code>/security</code> on Your Own Domain for $0/Month</h3>
+            <p>Export a clean, watermark-free standalone HTML Trust Center featuring your encryption summary, compliance status, live Subprocessor Register, and Enterprise Procurement FAQ. Drop it onto Cloudflare, Vercel, or Netlify in 30 seconds.</p>
+          </article>
+          <article class="card">
+            <span class="mono-tag">04 · POLICIES &amp; RFC 9116 STARTER BUNDLE</span>
+            <h3>Incident Response, Access Control &amp; <code>security.txt</code></h3>
+            <p>Export ready-to-adopt Markdown policies (Incident Response SLA, Least-Privilege Access Control, Subprocessor Register, and RFC 9116 vulnerability disclosure file) tailored to your company details.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section alt-bg">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">ONE-TIME FOUNDER PRICING · ZERO ANNUAL GRC LOCK-IN</p>
+          <h2>Pay $49 once instead of $10,000/year before you need full SOC 2</h2>
+          <p>Self-serve license activation—no sales calls, no per-seat enterprise quotes.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="price-card">
+            <span class="mono-tag">FREE FOREVER</span>
+            <h3>Posture Scanner &amp; Studio Preview</h3>
+            <div class="price-amt">$0<span> / forever</span></div>
+            <ul class="price-list">
+              <li>Unlimited live 16-point DNS/DMARC/Header/security.txt domain scans</li>
+              <li>Copy-paste DMARC, HTTP headers &amp; RFC 9116 <code>security.txt</code> snippets</li>
+              <li>Configure your full stack and preview all 60 tailored security answers</li>
+              <li>Test the browser-local CSV matcher on up to 10 questionnaire rows</li>
+              <li>Live preview of your Trust Center page</li>
+            </ul>
+            <a href="/questionnaire" class="btn btn-secondary full-btn">Open Free 60-Q Studio</a>
+          </article>
+
+          <article class="price-card featured-price">
+            <span class="mono-tag" style="color:var(--accent);">LAUNCH OFFER · ONE-TIME</span>
+            <h3>SigBrief Pro — Founder Pass</h3>
+            <div class="price-amt">$49<span> one-time</span></div>
+            <ul class="price-list">
+              <li><strong>Complete 60-Question SIG-Lite CSV Export</strong> (Excel/Sheets formula-safe)</li>
+              <li><strong>Unlimited Local CSV Questionnaire Auto-Matcher Exports</strong> (200+ row buyer RFPs)</li>
+              <li><strong>Watermark-Free Self-Hosted Trust Center (<code>security.html</code>)</strong> with custom brand color &amp; subprocessor register</li>
+              <li><strong>Executive Security Brief PDF Print Layout</strong> + complete Compliance Policy Starter Pack (Markdown)</li>
+              <li>Instant self-serve license activation · 30-day money-back guarantee</li>
+            </ul>
+            <a
+              data-stripe-cta="pro"
+              href="mailto:louis.gilson@gmail.com?subject=SigBrief%20Pro%20Founder%20Pass%20(%2449)&amp;body=Hi%2C%20please%20send%20me%20the%20SigBrief%20Pro%20Founder%20Pass%20checkout%20link%20and%20license%20key."
+              class="btn btn-primary full-btn"
+            >Get SigBrief Pro ($49 One-Time)</a>
+            <p class="guarantee-note">Self-serve license key · Support: <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+          <h2>Straight answers for founders and CTOs</h2>
+        </div>
+        <div class="faq-list">
+          <details name="faq" open>
+            <summary>Does SigBrief replace a formal SOC 2 Type II audit?</summary>
+            <p>No—and you should never claim SOC 2 certification before an accredited CPA issues a report. SigBrief solves the real pre-SOC 2 bottleneck: answering early enterprise vendor questionnaires accurately, fixing external DMARC/header red flags, and publishing a clean Trust Center while you grow toward full audit scale.</p>
+          </details>
+          <details name="faq">
+            <summary>Is our customer’s security questionnaire CSV uploaded to your servers?</summary>
+            <p>Never. The CSV parser and keyword matcher run 100% client-side inside your browser tab. Your stack settings and matched responses never leave your device.</p>
+          </details>
+          <details name="faq">
+            <summary>Can I host the generated Trust Center HTML file on my own domain?</summary>
+            <p>Yes. The exported <code>security.html</code> file has zero external CDN dependencies and zero JavaScript trackers. Drop it into Cloudflare Pages, Vercel, Netlify, or S3 at <code>/security</code> for $0/month.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SigBrief</strong> · Enterprise Security Questionnaire &amp; Trust Center Kit
+        <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">© 2026 SigBrief · <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a></div>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/questionnaire">60-Q Studio</a></li>
+          <li><a href="/dmarc-security-check">DMARC Checker</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="https://github.com/rikester/sigbrief" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

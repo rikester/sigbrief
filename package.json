@@ -1,0 +1,21 @@
+{
+  "name": "sigbrief",
+  "version": "1.0.0",
+  "description": "Live Enterprise Vendor Security & DNS/DMARC Scanner, 60-Question SIG-Lite Security Questionnaire Engine & Self-Hosted Trust Center Generator for B2B SaaS.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "deploy": "npx --yes wrangler deploy",
+    "keygen": "node scripts/generate-license-key.mjs"
+  },
+  "keywords": [
+    "security-questionnaire",
+    "sig-lite",
+    "trust-center",
+    "dmarc-checker",
+    "security-headers",
+    "b2b-saas"
+  ],
+  "author": "Louis Gilson",
+  "license": "MIT"
+}

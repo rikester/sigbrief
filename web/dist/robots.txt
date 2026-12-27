@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sigbrief.louis-gilson.workers.dev/sitemap.xml

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>60-Question SIG-Lite Security Studio &amp; CSV Matcher | SigBrief</title>
+  <meta name="description" content="Configure your SaaS stack to generate 60 tailored SIG-Lite enterprise security questionnaire answers, auto-match incoming customer CSV spreadsheets locally, and export a self-hosted Trust Center.">
+  <link rel="canonical" href="https://sigbrief.louis-gilson.workers.dev/questionnaire">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to security studio</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span>SigBrief Studio</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Live Scanner</a></li>
+          <li><a href="/questionnaire" aria-current="page">60-Q Studio</a></li>
+          <li><a href="/dmarc-security-check">DMARC &amp; security.txt</a></li>
+          <li><button id="open-pro-btn" type="button" class="btn btn-primary" style="min-height:36px;padding:6px 13px;font-size:0.86rem;">Unlock Pro ($49)</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container" style="padding:32px 20px 64px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+      <div>
+        <p class="eyebrow">100% BROWSER-LOCAL WORKSPACE · ZERO DATA UPLOADED</p>
+        <h1 style="margin:0 0 6px;font-size:2rem;letter-spacing:-0.03em;">60-Question Security Pack &amp; Trust Center Studio</h1>
+        <p style="margin:0;color:var(--muted);">Configure your real cloud stack below. All 60 answers, CSV matching, and Trust Center HTML exports update immediately inside your browser.</p>
+      </div>
+      <span id="plan-status-badge" class="badge badge-warn" style="font-size:0.8rem;padding:6px 11px;">FREE PREVIEW</span>
+    </div>
+
+    <div id="studio-toast" class="status-msg" role="status" aria-live="polite" hidden style="margin-bottom:18px;"></div>
+
+    <section class="card no-print" aria-label="Company security stack profile" style="margin-bottom:22px;">
+      <h2 style="margin:0 0 14px;font-size:1.25rem;">1. Your Company &amp; Technical Stack Profile</h2>
+      <form id="profile-form">
+        <div class="grid-3">
+          <div class="field">
+            <label for="pf-company">Company Name</label>
+            <input id="pf-company" type="text" value="Acme SaaS, Inc.">
+          </div>
+          <div class="field">
+            <label for="pf-domain">Primary Domain</label>
+            <input id="pf-domain" type="text" value="acme-saas.example">
+          </div>
+          <div class="field">
+            <label for="pf-sec-email">Security Email</label>
+            <input id="pf-sec-email" type="email" value="security@acme-saas.example">
+          </div>
+          <div class="field">
+            <label for="pf-priv-email">Privacy / DPA Email</label>
+            <input id="pf-priv-email" type="email" value="privacy@acme-saas.example">
+          </div>
+          <div class="field">
+            <label for="pf-hosting">Cloud Hosting &amp; Edge</label>
+            <input id="pf-hosting" type="text" value="Cloudflare &amp; AWS (us-east-1)">
+          </div>
+          <div class="field">
+            <label for="pf-db">Database &amp; Encryption</label>
+            <input id="pf-db" type="text" value="Managed PostgreSQL (AES-256 encrypted at rest)">
+          </div>
+          <div class="field">
+            <label for="pf-auth">Authentication &amp; SSO</label>
+            <input id="pf-auth" type="text" value="SSO / OAuth 2.0 with enforced MFA">
+          </div>
+          <div class="field">
+            <label for="pf-ai">AI / LLM Data Governance</label>
+            <input id="pf-ai" type="text" value="No customer data used to train external AI models (zero-retention API terms)">
+          </div>
+          <div class="field">
+            <label for="pf-compliance">Compliance Stage (Be Accurate)</label>
+            <select id="pf-compliance">
+              <option value="Pre-SOC 2 (Formal Information Security Controls Documented; SOC 2 Type I planned)">Pre-SOC 2 (Controls Documented)</option>
+              <option value="SOC 2 Type I certified (report available under NDA)">SOC 2 Type I Certified</option>
+              <option value="SOC 2 Type II certified (report available under NDA)">SOC 2 Type II Certified</option>
+              <option value="ISO 27001 certified (certificate available under NDA)">ISO 27001 Certified</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pf-region">Primary Data Region</label>
+            <input id="pf-region" type="text" value="United States (EU hosting available on Enterprise plans)">
+          </div>
+          <div class="field">
+            <label for="pf-backups">Backup &amp; RPO/RTO</label>
+            <input id="pf-backups" type="text" value="Automated encrypted daily snapshots with 30-day retention (RPO 24h / RTO 4h)">
+          </div>
+          <div class="field">
+            <label for="pf-color">Trust Center Accent Color</label>
+            <input id="pf-color" type="color" value="#1D4ED8" style="padding:3px;">
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:8px;">
+          <label>Authorized Subprocessors (click to include in Trust Center &amp; Q&amp;As)</label>
+          <div id="subprocessor-chips" class="chip-grid"></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <button type="submit" class="btn btn-primary">Regenerate All 60 Answers</button>
+          <button id="export-60-csv" type="button" class="btn btn-secondary">Export 60-Q CSV (Pro)</button>
+          <button id="export-trust-html" type="button" class="btn btn-secondary">Export Trust Center HTML</button>
+          <button id="export-policy-md" type="button" class="btn btn-secondary">Export Policy Pack .md (Pro)</button>
+          <button id="print-brief-btn" type="button" class="btn btn-secondary">Print Executive PDF</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card no-print" aria-label="Client-side customer CSV auto-matcher" style="margin-bottom:22px;">
+      <h2 style="margin:0 0 8px;font-size:1.25rem;">2. Local Customer CSV Questionnaire Auto-Matcher</h2>
+      <p style="margin:0 0 14px;color:var(--muted);">Upload any buyer’s blank security questionnaire <code>.csv</code> (or load our 12-question sample enterprise RFP) to match every row against your 60-question library <strong>100% locally in your browser</strong>.</p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
+        <label for="csv-file-input" class="visually-hidden" style="position:absolute;left:-9999px;">Upload buyer CSV questionnaire</label>
+        <input id="csv-file-input" type="file" accept=".csv,text/csv">
+        <button id="load-sample-rfp" type="button" class="btn btn-secondary">Load 12-Q Sample Enterprise RFP</button>
+        <button id="download-matched-csv" type="button" class="btn btn-primary" hidden>Export Filled Buyer CSV</button>
+      </div>
+
+      <div id="matcher-wrap" class="table-wrapper" hidden tabindex="0" role="region" aria-label="Matched buyer questionnaire table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Buyer Question</th>
+              <th scope="col">Match</th>
+              <th scope="col">Draft Vendor Response (Editable)</th>
+            </tr>
+          </thead>
+          <tbody id="matcher-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Complete 60-question enterprise library">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;font-size:1.25rem;">3. Complete 60-Question SIG-Lite Answer Library</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+          <label for="domain-filter" style="font-size:0.85rem;font-weight:700;align-self:center;">Domain:</label>
+          <select id="domain-filter" style="min-height:38px;border:1px solid #94A3B8;border-radius:6px;padding:4px 9px;"></select>
+          <button id="copy-preview-md" type="button" class="btn btn-secondary" style="min-height:38px;padding:6px 12px;font-size:0.85rem;">Copy Free 15-Q Preview</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="60-question security answer library">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Domain &amp; Question</th>
+              <th scope="col">Tailored Vendor Answer</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="library-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="pro-dialog" aria-labelledby="pro-modal-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 id="pro-modal-title" style="margin:0;font-size:1.25rem;">Unlock SigBrief Pro</h2>
+      <button id="close-pro-btn" type="button" class="btn btn-secondary" style="min-height:34px;padding:4px 10px;font-size:0.84rem;">Close</button>
+    </div>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:0.93rem;">Export unlimited 60-question SIG-Lite CSVs, unlimited buyer RFP matches, watermark-free self-hosted Trust Centers (<code>security.html</code>), and the Compliance Policy Starter Pack.</p>
+    <div style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+      <div>
+        <strong>Founder Pass — $49 one-time</strong>
+        <div style="font-size:0.8rem;color:var(--muted);">Zero annual GRC fee · Instant key</div>
+      </div>
+      <a
+        data-stripe-cta="pro"
+        href="mailto:louis.gilson@gmail.com?subject=SigBrief%20Pro%20Founder%20Pass%20(%2449)&amp;body=Hi%2C%20please%20send%20me%20the%20SigBrief%20Pro%20Founder%20Pass%20checkout%20link%20and%20license%20key."
+        class="btn btn-primary"
+        style="min-height:38px;padding:7px 14px;font-size:0.88rem;"
+      >Get Pro Key</a>
+    </div>
+    <form id="license-form">
+      <div class="field">
+        <label for="license-input">Activate existing Pro license key</label>
+        <div style="display:flex;gap:8px;">
+          <input id="license-input" type="text" placeholder="SBPRO-XXXXXX-XXXXXXXX" autocapitalize="characters" autocorrect="off" spellcheck="false" required style="flex:1;font-family:var(--mono);">
+          <button type="submit" class="btn btn-secondary" style="min-height:40px;">Activate</button>
+        </div>
+      </div>
+      <p id="license-msg" role="status" aria-live="polite" style="margin:6px 0 0;font-size:0.86rem;font-weight:600;"></p>
+    </form>
+  </dialog>
+
+  <script type="module" src="/questionnaire.js"></script>
+</body>
+</html>
