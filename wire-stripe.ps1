@@ -6,8 +6,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-if ($CheckoutUrl -notmatch '^https://buy\.stripe\.com/|^https://checkout\.stripe\.com/|^https://.+\.lemonsqueezy\.com/') {
-    Write-Error "CheckoutUrl must be a valid Stripe Payment Link or Lemon Squeezy URL."
+if ($CheckoutUrl -notmatch '^https://buy\.stripe\.com/|^https://checkout\.stripe\.com/|^https://.+\.lemonsqueezy\.com/|^https://whop\.com/') {
+    Write-Error "CheckoutUrl must be a valid Stripe, Lemon Squeezy, or Whop checkout URL."
     exit 1
 }
 
