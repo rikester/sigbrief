@@ -22,3 +22,4 @@
 - **Self-serve only:** No phone calls or meetings in copy; never auto-send outreach emails (Gmail drafts only).
 - **Cloudflare Workers self-scan:** Route matching `selfOrigin` requests through `env.ASSETS.fetch(...)` so the site can scan itself cleanly without external `workers.dev` self-fetch 404s.
 - **Windows PowerShell:** Use `;` instead of `&&`.
+- **CAN-SPAM & Legal Compliance:** Always include the real physical mailing address (`478 Stonewood Dr, Vacaville, CA 95687, USA`) and opt-out contact (`louis.gilson+unsubscribe@gmail.com`) on legal pages and commercial outreach drafts (never `[your mailing address]` placeholders).

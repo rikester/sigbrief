@@ -42,3 +42,12 @@ So I built **SigBrief** (https://sigbrief.louis-gilson.workers.dev):
 Scanner, full 60-Q preview, and 10-row CSV matcher are free forever (no signup). Optional $49 one-time Founder Pass unlocks full CSV exports, watermark-free Trust Center HTML, and the Markdown policy starter pack.
 
 Would love feedback from anyone currently slogging through vendor security reviews.
+
+---
+
+## 3. CAN-SPAM Compliance Footer (For Any Commercial Outreach Drafts)
+
+```text
+Louis Gilson · 478 Stonewood Dr, Vacaville, CA 95687, USA
+Reply "unsubscribe" or email louis.gilson+unsubscribe@gmail.com to opt out.
+```
