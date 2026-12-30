@@ -19,7 +19,7 @@
 - **Zero-overlap rule:** Completely independent of `../ai-venture-lab/` and `../pitchscope/`.
 - **Truthful compliance:** Never fabricate SOC 2 or ISO 27001 certifications; all 60 generated answers accurately reflect the user's chosen stack and compliance status with explicit `[Verify]` callouts where needed.
 - **Privacy & Security:** Customer CSV matching runs 100% locally in the browser (zero server upload); `.env` and `prospects_*.csv` stay gitignored; `PRO_ZIP_IN_DIST=False` enforced.
-- **Self-serve only:** No phone calls or meetings in copy; never auto-send outreach emails (Gmail drafts only).
+- **Self-serve default, no cold calling:** Keep outbound prospecting email/self-serve only and never auto-send outreach emails (Gmail drafts only); warm customer/client help calls are allowed if needed.
 - **Cloudflare Workers self-scan:** Route matching `selfOrigin` requests through `env.ASSETS.fetch(...)` so the site can scan itself cleanly without external `workers.dev` self-fetch 404s.
 - **Windows PowerShell:** Use `;` instead of `&&`.
 - **CAN-SPAM & Legal Compliance:** Always include the real physical mailing address (`478 Stonewood Dr, Vacaville, CA 95687, USA`) and opt-out contact (`louis.gilson+unsubscribe@gmail.com`) on legal pages and commercial outreach drafts (never `[your mailing address]` placeholders).

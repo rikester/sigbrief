@@ -6,6 +6,7 @@
 - Live 16-Point Domain Security & DNS (SPF, DMARC, CAA, HSTS, CSP, security.txt) Scanner: https://sigbrief.louis-gilson.workers.dev/
 - 60-Question SIG-Lite Studio & Browser-Local Customer CSV Auto-Matcher: https://sigbrief.louis-gilson.workers.dev/questionnaire
 - Free DMARC, SPF, CAA & RFC 9116 security.txt Checker: https://sigbrief.louis-gilson.workers.dev/dmarc-security-check
+- Free GDPR Subprocessor List & DPA Register Generator: https://sigbrief.louis-gilson.workers.dev/subprocessor-generator
 - Self-Hosted Trust Center Demo: https://sigbrief.louis-gilson.workers.dev/security
 
 ## Pricing

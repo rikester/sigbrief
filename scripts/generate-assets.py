@@ -209,9 +209,50 @@ def generate_pin_2():
     img.save(STORE / "pinterest-pin-2-dmarc-securitytxt.png", "PNG")
 
 
+def generate_pin_3():
+    w, h = 1000, 1500
+    img = Image.new("RGB", (w, h), INK)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, w, 18], fill=ACCENT)
+
+    icon = draw_icon(74).convert("RGB")
+    img.paste(icon, (72, 72))
+    d.text((166, 86), "SigBrief", fill=SURFACE, font=get_font(42, bold=True))
+
+    d.text((72, 196), "FREE GDPR & ENTERPRISE TRUST TOOL", fill=(147, 197, 253), font=get_font(22, bold=True, mono=True))
+    d.text((72, 244), "Generate Your", fill=SURFACE, font=get_font(74, bold=True))
+    d.text((72, 326), "GDPR Subprocessor", fill=SURFACE, font=get_font(74, bold=True))
+    d.text((72, 408), "List in 30 Seconds", fill=(96, 165, 250), font=get_font(74, bold=True))
+
+    cx, cy, cw, ch = 72, 540, 856, 656
+    d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=22, fill=PAPER)
+    d.text((cx + 40, cy + 36), "CLICK STACK -> COPY MARKDOWN OR HTML", fill=ACCENT, font=get_font(20, bold=True, mono=True))
+
+    vendors = [
+        ("AWS / GCP / Cloudflare", "VERIFIED DPA", PASS_BG, PASS_FG, "Cloud hosting, edge CDN & WAF regions"),
+        ("Stripe / Supabase / Auth", "VERIFIED DPA", PASS_BG, PASS_FG, "PCI-DSS billing, Postgres & SSO identity"),
+        ("OpenAI / Anthropic / Gemini", "ZERO TRAINING", PASS_BG, PASS_FG, "Commercial API zero-retention DPA links"),
+        ("Custom Vendor Row", "1-CLICK EXPORT", WARN_BG, WARN_FG, "Exports clean Markdown or HTML table"),
+    ]
+    ry = cy + 106
+    for name, tag, bg, fg, sub in vendors:
+        d.rounded_rectangle([cx + 40, ry, cx + cw - 40, ry + 114], radius=12, fill=SURFACE, outline=LINE, width=1)
+        d.text((cx + 64, ry + 20), name, fill=INK, font=get_font(24, bold=True))
+        draw_badge(d, cx + cw - 235, ry + 20, tag, bg, fg)
+        d.text((cx + 64, ry + 64), sub, fill=MUTED, font=get_font(20))
+        ry += 130
+
+    d.rounded_rectangle([72, 1260, w - 72, 1412], radius=18, fill=ACCENT)
+    d.text((112, 1290), "Build Your Subprocessor Page Free", fill=SURFACE, font=get_font(36, bold=True))
+    d.text((112, 1348), "sigbrief.louis-gilson.workers.dev/subprocessor-generator", fill=SURFACE, font=get_font(19, bold=True, mono=True))
+
+    img.save(STORE / "pinterest-pin-3-subprocessors.png", "PNG")
+
+
 if __name__ == "__main__":
     generate_favicon()
     generate_og()
     generate_pin_1()
     generate_pin_2()
-    print("Generated SigBrief favicon, OG image, and 2 Pinterest pins.")
+    generate_pin_3()
+    print("Generated SigBrief favicon, OG image, and 3 Pinterest pins.")

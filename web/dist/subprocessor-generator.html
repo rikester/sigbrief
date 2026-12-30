@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free GDPR Subprocessor List &amp; DPA Register Generator | SigBrief</title>
+  <meta name="description" content="Generate a clean, enterprise-ready GDPR Subprocessor Register in Markdown or HTML in 30 seconds. Select AWS, Cloudflare, Stripe, Supabase, OpenAI, and more.">
+  <link rel="canonical" href="https://sigbrief.louis-gilson.workers.dev/subprocessor-generator">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free GDPR Subprocessor List &amp; DPA Register Generator | SigBrief">
+  <meta property="og:description" content="Click your cloud, database, analytics, and AI API vendors to generate a copy-paste GDPR Subprocessor Register in Markdown or HTML.">
+  <meta property="og:url" content="https://sigbrief.louis-gilson.workers.dev/subprocessor-generator">
+  <meta property="og:image" content="https://sigbrief.louis-gilson.workers.dev/og-image.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span>SigBrief</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Live Scanner</a></li>
+          <li><a href="/questionnaire">60-Q Studio</a></li>
+          <li><a href="/dmarc-security-check">DMARC Checker</a></li>
+          <li><a href="/subprocessor-generator" aria-current="page">Subprocessors</a></li>
+          <li><a href="https://whop.com/sec-catalyst-feed/sigbrief-pro-founder-pass" class="nav-cta" target="_blank" rel="noopener noreferrer">Founder Pass ($49)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container" style="max-width:980px;padding:44px 20px 64px;">
+    <p class="eyebrow">FREE GDPR &amp; ENTERPRISE PROCUREMENT TOOL</p>
+    <h1 style="margin:0 0 12px;font-size:clamp(1.9rem,3.6vw,2.7rem);letter-spacing:-0.03em;">GDPR Subprocessor List &amp; DPA Register Generator</h1>
+    <p class="lead">Every enterprise security review asks for your authorized subprocessors, hosting regions, and DPA links. Select your stack below to generate a clean Markdown or HTML table in 30 seconds.</p>
+
+    <section class="card" style="margin-bottom:22px;">
+      <h2 style="margin:0 0 12px;font-size:1.15rem;">1. Company &amp; Stack Selection</h2>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="sp-company">Company Name</label>
+          <input id="sp-company" type="text" value="Acme SaaS, Inc.">
+        </div>
+        <div class="field">
+          <label for="sp-email">Privacy / DPA Contact Email</label>
+          <input id="sp-email" type="email" value="privacy@acme-saas.example">
+        </div>
+      </div>
+      <div class="field">
+        <label>Select Authorized Subprocessors</label>
+        <div id="sp-chips" class="chip-grid"></div>
+      </div>
+
+      <form id="custom-sp-form" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);">
+        <div class="grid-3">
+          <div class="field">
+            <label for="custom-name">Add Custom Vendor (optional)</label>
+            <input id="custom-name" type="text" placeholder="Datadog, Inc.">
+          </div>
+          <div class="field">
+            <label for="custom-purpose">Purpose</label>
+            <input id="custom-purpose" type="text" placeholder="Infrastructure monitoring">
+          </div>
+          <div class="field">
+            <label for="custom-region">Hosting Region</label>
+            <input id="custom-region" type="text" placeholder="United States">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-secondary">Add Custom Subprocessor</button>
+      </form>
+    </section>
+
+    <div id="sp-toast" class="status-msg" role="status" aria-live="polite" hidden style="margin-bottom:16px;"></div>
+
+    <section class="card" style="margin-bottom:22px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:1.15rem;">2. Live Subprocessor Register (<span id="sp-count">0</span>)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="copy-sp-md" type="button" class="btn btn-primary">Copy Markdown</button>
+          <button id="copy-sp-html" type="button" class="btn btn-secondary">Copy HTML Table</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Generated subprocessor table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Subprocessor</th>
+              <th scope="col">Purpose</th>
+              <th scope="col">Region</th>
+              <th scope="col">DPA Link</th>
+            </tr>
+          </thead>
+          <tbody id="sp-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div>
+        <strong style="font-size:1.1rem;display:block;margin-bottom:4px;">Need the full 60-question SIG-Lite pack &amp; self-hosted Trust Center?</strong>
+        <span style="color:#CBD5E1;font-size:0.92rem;">Export all 60 tailored answers, auto-match buyer CSVs locally, and publish <code>security.html</code> with SigBrief Pro ($49 one-time).</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="/questionnaire" class="btn btn-secondary">Open 60-Q Studio</a>
+        <a href="https://whop.com/sec-catalyst-feed/sigbrief-pro-founder-pass" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Unlock Pro ($49)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 SigBrief · Louis Gilson · 478 Stonewood Dr, Vacaville, CA 95687, USA · <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a></div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/">Scanner</a></li>
+          <li><a href="/questionnaire">60-Q Studio</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="/subprocessor.js"></script>
+</body>
+</html>
