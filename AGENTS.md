@@ -23,3 +23,4 @@
 - **Cloudflare Workers self-scan:** Route matching `selfOrigin` requests through `env.ASSETS.fetch(...)` so the site can scan itself cleanly without external `workers.dev` self-fetch 404s.
 - **Windows PowerShell:** Use `;` instead of `&&`.
 - **CAN-SPAM & Legal Compliance:** Always include the real physical mailing address (`478 Stonewood Dr, Vacaville, CA 95687, USA`) and opt-out contact (`louis.gilson+unsubscribe@gmail.com`) on legal pages and commercial outreach drafts (never `[your mailing address]` placeholders).
+- **Whop & Free Security Tooling:** `/claim` supports both Whop Founder Pass activation + live `/api/verify-license` key checking and Stripe `?session_id=` fallback; `/security-txt-generator` provides a free RFC 9116 `/.well-known/security.txt` & HTTP security headers builder.

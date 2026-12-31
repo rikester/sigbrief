@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free RFC 9116 security.txt &amp; HTTP Security Headers Generator | SigBrief</title>
+  <meta name="description" content="Generate a compliant /.well-known/security.txt file and BitSight-ready HSTS, CSP, X-Frame-Options, and Permissions-Policy headers for Cloudflare, Vercel, Nginx, or Netlify in 30 seconds.">
+  <link rel="canonical" href="https://sigbrief.louis-gilson.workers.dev/security-txt-generator">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free RFC 9116 security.txt &amp; HTTP Security Headers Generator | SigBrief">
+  <meta property="og:description" content="Generate a valid /.well-known/security.txt file and copy-paste HTTP security headers for Cloudflare, Vercel, Nginx, or Netlify in 30 seconds.">
+  <meta property="og:url" content="https://sigbrief.louis-gilson.workers.dev/security-txt-generator">
+  <meta property="og:image" content="https://sigbrief.louis-gilson.workers.dev/og-image.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span>SigBrief</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Live Scanner</a></li>
+          <li><a href="/questionnaire">60-Q Studio</a></li>
+          <li><a href="/dmarc-security-check">DMARC Checker</a></li>
+          <li><a href="/subprocessor-generator">Subprocessors</a></li>
+          <li><a href="/security-txt-generator" aria-current="page">security.txt Generator</a></li>
+          <li><a href="https://whop.com/sec-catalyst-feed/sigbrief-pro-founder-pass" class="nav-cta" target="_blank" rel="noopener noreferrer">Founder Pass ($49)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container" style="max-width:1020px;padding:44px 20px 64px;">
+    <p class="eyebrow">FREE RFC 9116 &amp; HTTP SECURITY HEADERS BUILDER</p>
+    <h1 style="margin:0 0 12px;font-size:clamp(1.9rem,3.6vw,2.7rem);letter-spacing:-0.03em;"><code>security.txt</code> &amp; HTTP Security Headers Generator</h1>
+    <p class="lead">Fix the two fastest external procurement flags triggered by BitSight, SecurityScorecard, and enterprise vendor scanners: a missing <code>/.well-known/security.txt</code> file and missing HTTP defense headers.</p>
+
+    <div id="st-toast" class="status-msg" role="status" aria-live="polite" hidden style="margin-bottom:18px;"></div>
+
+    <div class="grid-2" style="margin-bottom:22px;">
+      <section class="card">
+        <span class="mono-tag">SECTION 1 · RFC 9116 SECURITY.TXT</span>
+        <h2 style="margin:8px 0 14px;font-size:1.2rem;">Vulnerability Disclosure Builder</h2>
+
+        <div class="field">
+          <label for="st-domain">Domain</label>
+          <input id="st-domain" type="text" value="acme.example">
+        </div>
+        <div class="field">
+          <label for="st-contact">Security Contact (<code>mailto:</code> or URL)</label>
+          <input id="st-contact" type="text" value="mailto:security@acme.example">
+        </div>
+        <div class="field">
+          <label for="st-policy">Security Policy / Trust Center URL</label>
+          <input id="st-policy" type="url" value="https://acme.example/security">
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="st-langs">Preferred Languages</label>
+            <input id="st-langs" type="text" value="en">
+          </div>
+          <div class="field">
+            <label for="st-expires">Expires (ISO-8601 UTC)</label>
+            <input id="st-expires" type="text">
+          </div>
+        </div>
+        <div class="field">
+          <label for="st-encryption">Encryption PGP Key URL (optional)</label>
+          <input id="st-encryption" type="url" placeholder="https://acme.example/.well-known/pgp-key.txt">
+        </div>
+        <div class="field">
+          <label for="st-ack">Acknowledgments URL (optional)</label>
+          <input id="st-ack" type="url" placeholder="https://acme.example/security#hall-of-fame">
+        </div>
+
+        <h3 style="margin:14px 0 8px;font-size:1rem;">Generated <code>/.well-known/security.txt</code></h3>
+        <pre id="st-output" class="snippet" style="min-height:170px;"></pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button id="copy-st-btn" type="button" class="btn btn-primary">Copy security.txt</button>
+          <button id="dl-st-btn" type="button" class="btn btn-secondary">Download security.txt</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="mono-tag">SECTION 2 · ENTERPRISE HTTP HEADERS</span>
+        <h2 style="margin:8px 0 14px;font-size:1.2rem;">HTTP Security Headers Generator</h2>
+
+        <div class="field">
+          <label for="hdr-format">Server / Host Format</label>
+          <select id="hdr-format">
+            <option value="cloudflare">Cloudflare Pages (_headers)</option>
+            <option value="vercel">Vercel (vercel.json)</option>
+            <option value="nginx">Nginx (server block)</option>
+            <option value="netlify">Netlify (_headers)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Headers to Include</label>
+          <div id="hdr-toggles" style="display:grid;gap:8px;margin-top:6px;"></div>
+        </div>
+
+        <h3 style="margin:14px 0 8px;font-size:1rem;">Copy-Paste Configuration</h3>
+        <pre id="hdr-output" class="snippet" style="min-height:240px;"></pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button id="copy-hdr-btn" type="button" class="btn btn-primary">Copy Config</button>
+          <a href="/" class="btn btn-secondary">Verify Your Live Domain →</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div>
+        <strong style="font-size:1.1rem;display:block;margin-bottom:4px;">Need the full 60-question SIG-Lite pack &amp; self-hosted Trust Center?</strong>
+        <span style="color:#CBD5E1;font-size:0.92rem;">Test your domain free on the 16-point scanner or unlock unlimited CSV exports and <code>security.html</code> with SigBrief Pro ($49 one-time).</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="/" class="btn btn-secondary">Test Your Live Domain</a>
+        <a href="/questionnaire" class="btn btn-secondary">Open 60-Q Studio</a>
+        <a href="https://whop.com/sec-catalyst-feed/sigbrief-pro-founder-pass" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Unlock Pro ($49)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 SigBrief · Louis Gilson · 478 Stonewood Dr, Vacaville, CA 95687, USA · <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a></div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/">Scanner</a></li>
+          <li><a href="/questionnaire">60-Q Studio</a></li>
+          <li><a href="/dmarc-security-check">DMARC Checker</a></li>
+          <li><a href="/subprocessor-generator">Subprocessors</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/security-txt.js" defer></script>
+</body>
+</html>
