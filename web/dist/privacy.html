@@ -19,14 +19,18 @@
   <main class="container" style="max-width:780px;padding:44px 20px 64px;">
     <p class="eyebrow">PRIVACY POLICY</p>
     <h1>SigBrief Privacy Policy</h1>
-    <p class="mono-muted" style="margin-bottom:20px;">Last updated: December 27, 2026</p>
+    <p class="mono-muted" style="margin-bottom:20px;">Last updated: December 30, 2026</p>
     <h2>1. Local-First Questionnaire Processing</h2>
-    <p>All stack configurations, custom edits to the 60-question library, and uploaded buyer CSV spreadsheets are processed exclusively inside your local browser tab (`localStorage` and memory). SigBrief never uploads or stores customer RFPs or security spreadsheets on our servers.</p>
+    <p>Your company and stack settings and the buyer CSV spreadsheets you open are processed in your browser. The studio saves your company and stack settings in your browser's local storage. CSV files are processed in the browser tab and are not uploaded to SigBrief.</p>
     <h2>2. Live Domain Security Scanner</h2>
     <p>When you submit a public domain to `/api/trust-scan`, our Cloudflare Worker fetches public HTTP response headers, `/.well-known/security.txt`, and public DNS records (SPF, DMARC, CAA) via Cloudflare DNS-over-HTTPS and returns the report directly. Results are not stored in a database.</p>
     <h2>3. Payments &amp; Pro Licensing</h2>
-    <p>Pro Founder Pass payments are handled by Stripe. License activation sends only your `SBPRO-...` license string to `/api/verify-license` for cryptographic validation.</p>
-    <h2>4. Contact</h2>
+    <p>Pro Founder Pass checkout opens on Whop. Whop processes your order and payment information under its own privacy policy. After purchasing, email your receipt to <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a> to receive your license key.</p>
+    <p>License activation sends only your <code>SBPRO-...</code> license string to <code>/api/verify-license</code> for cryptographic validation. A valid license key and your Pro activation status are saved in your browser's local storage.</p>
+    <h2>4. Deleting Your Data</h2>
+    <p>To delete the company and stack settings and the license information saved in your browser, clear this site's stored data in your browser settings, then close the SigBrief tabs. This removes your saved profile and Pro activation, so keep your license key if you need it again. Files you previously exported are separate and must be deleted from where you saved them.</p>
+    <p>To request deletion of information you sent by email, contact <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a>. For payment information held by Whop, use your Whop account or contact Whop.</p>
+    <h2>5. Contact</h2>
     <p>Questions about privacy, data handling, or opting out of commercial emails? Contact the operator:</p>
     <ul>
       <li><strong>Operator:</strong> Louis Gilson</li>

@@ -15,7 +15,7 @@
   }
 
   if (sessionId) {
-    setStatus(status, 'Verifying your Stripe payment session...');
+    setStatus(status, 'Verifying your payment session...');
     try {
       const res = await fetch(`/api/claim-key?session_id=${encodeURIComponent(sessionId)}`);
       const data = await res.json();
@@ -25,7 +25,7 @@
         box.hidden = false;
         verifyInput.value = data.key;
       } else {
-        setStatus(status, data.error || 'Could not confirm payment session. Email louis.gilson@gmail.com with your Stripe receipt.', true);
+        setStatus(status, data.error || 'Could not confirm payment session. Email louis.gilson@gmail.com with your receipt.', true);
       }
     } catch {
       setStatus(status, 'Network error checking payment status. Refresh or email louis.gilson@gmail.com.', true);
