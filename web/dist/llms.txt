@@ -8,6 +8,7 @@
 - Free DMARC, SPF, CAA & RFC 9116 security.txt Checker: https://sigbrief.louis-gilson.workers.dev/dmarc-security-check
 - Free GDPR Subprocessor List & DPA Register Generator: https://sigbrief.louis-gilson.workers.dev/subprocessor-generator
 - Free RFC 9116 security.txt & HTTP Security Headers Generator: https://sigbrief.louis-gilson.workers.dev/security-txt-generator
+- Free 24-Point Pre-SOC 2 Readiness Checklist: https://sigbrief.louis-gilson.workers.dev/soc2-readiness-checklist
 - Self-Hosted Trust Center Demo: https://sigbrief.louis-gilson.workers.dev/security
 
 ## Pricing

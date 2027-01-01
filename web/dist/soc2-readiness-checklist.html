@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free 24-Point Pre-SOC 2 &amp; Enterprise Vendor Readiness Checklist | SigBrief</title>
+  <meta name="description" content="Track 24 essential pre-SOC 2 and enterprise vendor security controls across Identity, DMARC, HTTP headers, Encryption, GDPR, and Incident Response — export a Markdown gap report in 1 click.">
+  <link rel="canonical" href="https://sigbrief.louis-gilson.workers.dev/soc2-readiness-checklist">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free 24-Point Pre-SOC 2 &amp; Enterprise Vendor Readiness Checklist | SigBrief">
+  <meta property="og:description" content="Track your B2B SaaS security readiness across 24 controls and export a clean Markdown gap report in 1 click. Free, browser-local, zero signup.">
+  <meta property="og:url" content="https://sigbrief.louis-gilson.workers.dev/soc2-readiness-checklist">
+  <meta property="og:image" content="https://sigbrief.louis-gilson.workers.dev/og-image.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span>SigBrief</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Live Scanner</a></li>
+          <li><a href="/questionnaire">60-Q Studio</a></li>
+          <li><a href="/dmarc-security-check">DMARC Checker</a></li>
+          <li><a href="/security-txt-generator">security.txt</a></li>
+          <li><a href="/soc2-readiness-checklist" aria-current="page">SOC 2 Checklist</a></li>
+          <li><a href="https://whop.com/sec-catalyst-feed/sigbrief-pro-founder-pass" class="nav-cta" target="_blank" rel="noopener noreferrer">Founder Pass ($49)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container" style="max-width:1020px;padding:44px 20px 64px;">
+    <p class="eyebrow">FREE PRE-SOC 2 &amp; ENTERPRISE PROCUREMENT READINESS</p>
+    <h1 style="margin:0 0 12px;font-size:clamp(1.9rem,3.6vw,2.7rem);letter-spacing:-0.03em;">24-Point Pre-SOC 2 Readiness Checklist</h1>
+    <p class="lead">Before spending $15k–$40k on a formal SOC 2 audit, knock out the 24 concrete controls that enterprise buyers and security questionnaires actually check first. Saved locally in your browser.</p>
+
+    <section class="card" style="margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <span class="mono-tag">READINESS SCORE</span>
+          <div style="font-size:1.65rem;font-weight:800;margin-top:4px;"><span id="chk-pct">0</span>% Ready (<span id="chk-count">0</span> / 24 controls)</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="copy-gap-btn" type="button" class="btn btn-primary">Copy Markdown Gap Report</button>
+          <button id="dl-gap-btn" type="button" class="btn btn-secondary">Download Gap Report (.md)</button>
+          <button id="reset-chk-btn" type="button" class="btn btn-secondary">Reset</button>
+        </div>
+      </div>
+
+      <div style="height:12px;background:#E2E8F0;border-radius:999px;overflow:hidden;">
+        <div id="chk-bar" style="height:100%;width:0%;background:var(--accent);transition:width 0.2s ease;"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+        <button type="button" class="btn btn-secondary" data-filter="all">All (24)</button>
+        <button type="button" class="btn btn-secondary" data-filter="remaining">Remaining</button>
+        <button type="button" class="btn btn-secondary" data-filter="done">Completed</button>
+      </div>
+    </section>
+
+    <div id="chk-toast" class="status-msg" role="status" aria-live="polite" hidden style="margin-bottom:18px;"></div>
+
+    <div id="chk-domains" style="display:grid;gap:18px;margin-bottom:24px;"></div>
+
+    <section class="card" style="background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div>
+        <strong style="font-size:1.1rem;display:block;margin-bottom:4px;">Need the full 60-question SIG-Lite pack &amp; self-hosted Trust Center?</strong>
+        <span style="color:#CBD5E1;font-size:0.92rem;">Verify your domain free on the 16-point scanner or unlock unlimited CSV exports and <code>security.html</code> with SigBrief Pro ($49 one-time).</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="/" class="btn btn-secondary">Run 16-Point Scan</a>
+        <a href="/questionnaire" class="btn btn-secondary">Open 60-Q Studio</a>
+        <a href="https://whop.com/sec-catalyst-feed/sigbrief-pro-founder-pass" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Unlock Pro ($49)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 SigBrief · Louis Gilson · 478 Stonewood Dr, Vacaville, CA 95687, USA · <a href="mailto:louis.gilson@gmail.com">louis.gilson@gmail.com</a></div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="/">Scanner</a></li>
+          <li><a href="/questionnaire">60-Q Studio</a></li>
+          <li><a href="/dmarc-security-check">DMARC Checker</a></li>
+          <li><a href="/subprocessor-generator">Subprocessors</a></li>
+          <li><a href="/security-txt-generator">security.txt Generator</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/soc2-checklist.js" defer></script>
+</body>
+</html>

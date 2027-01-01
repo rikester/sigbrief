@@ -289,6 +289,46 @@ def generate_pin_4():
     img.save(STORE / "pinterest-pin-4-security-txt.png", "PNG")
 
 
+def generate_pin_5():
+    w, h = 1000, 1500
+    img = Image.new("RGB", (w, h), INK)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, w, 18], fill=PASS_FG)
+
+    icon = draw_icon(74).convert("RGB")
+    img.paste(icon, (72, 72))
+    d.text((166, 86), "SigBrief", fill=SURFACE, font=get_font(42, bold=True))
+
+    d.text((72, 196), "FREE PRE-SOC 2 & PROCUREMENT TRACKER", fill=(134, 239, 172), font=get_font(22, bold=True, mono=True))
+    d.text((72, 244), "24-Point Pre-SOC 2", fill=SURFACE, font=get_font(72, bold=True))
+    d.text((72, 326), "Readiness Checklist", fill=SURFACE, font=get_font(72, bold=True))
+    d.text((72, 408), "+ Markdown Gap Export", fill=(134, 239, 172), font=get_font(64, bold=True))
+
+    cx, cy, cw, ch = 72, 540, 856, 656
+    d.rounded_rectangle([cx, cy, cx + cw, cy + ch], radius=22, fill=PAPER)
+    d.text((cx + 40, cy + 36), "6 SECURITY DOMAINS · 100% BROWSER-LOCAL", fill=ACCENT, font=get_font(20, bold=True, mono=True))
+
+    rows = [
+        ("01", "Identity, MFA & Offboarding", "SSO, hardware MFA & <24h access revocation"),
+        ("02", "DNS, DMARC, SPF & CAA", "Block spoofing & pass BitSight domain scans"),
+        ("03", "HSTS, CSP & security.txt", "Enterprise HTTP defense & disclosure paths"),
+        ("04", "Encryption, GDPR & IR Plan", "Subprocessors, TLS 1.3 & 1-click Gap Report"),
+    ]
+    ry = cy + 106
+    for num, title, sub in rows:
+        d.rounded_rectangle([cx + 40, ry, cx + cw - 40, ry + 114], radius=12, fill=SURFACE, outline=LINE, width=1)
+        d.text((cx + 64, ry + 20), num, fill=PASS_FG, font=get_font(28, bold=True, mono=True))
+        d.text((cx + 128, ry + 18), title, fill=INK, font=get_font(25, bold=True))
+        d.text((cx + 128, ry + 58), sub, fill=MUTED, font=get_font(20))
+        ry += 128
+
+    d.rounded_rectangle([72, 1260, w - 72, 1412], radius=18, fill=PASS_FG)
+    d.text((112, 1290), "Open Free 24-Point Checklist", fill=SURFACE, font=get_font(36, bold=True))
+    d.text((112, 1348), "sigbrief.louis-gilson.workers.dev/soc2-readiness-checklist", fill=SURFACE, font=get_font(18, bold=True, mono=True))
+
+    img.save(STORE / "pinterest-pin-5-soc2-checklist.png", "PNG")
+
+
 if __name__ == "__main__":
     generate_favicon()
     generate_og()
@@ -296,4 +336,5 @@ if __name__ == "__main__":
     generate_pin_2()
     generate_pin_3()
     generate_pin_4()
-    print("Generated SigBrief favicon, OG image, and 4 Pinterest pins.")
+    generate_pin_5()
+    print("Generated SigBrief favicon, OG image, and 5 Pinterest pins.")
